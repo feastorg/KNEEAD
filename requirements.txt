@@ -2,7 +2,7 @@
 # Core Build System (Mandatory)
 # ============================
 
-jupyterlite-core==0.5.1
+jupyterlite-core==0.8.4
 jupyter_server>=2.15
 jupyterlab_server>=2.27
 
