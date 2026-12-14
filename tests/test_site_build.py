@@ -6,9 +6,13 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from packaging.version import Version
 
 ROOT = Path(__file__).resolve().parent.parent
 CALCULATORS = ROOT / "calculators"
+
+# GHSA-3jqq-pw4j-pqcj: XSS via a crafted language pack, fixed in 0.8.4.
+PATCHED_JUPYTERLITE = Version("0.8.4")
 
 
 @pytest.fixture(scope="session")
@@ -28,6 +32,10 @@ def site(tmp_path_factory):
 @pytest.fixture(scope="session")
 def config(site):
     return json.loads((site / "jupyter-lite.json").read_text())["jupyter-config-data"]
+
+
+def test_app_version_is_patched(config):
+    assert Version(config["appVersion"]) >= PATCHED_JUPYTERLITE
 
 
 def test_every_calculator_notebook_ships(site):

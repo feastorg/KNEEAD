@@ -2,7 +2,7 @@
 # Core Build System (Mandatory)
 # ============================
 
-jupyterlite-core==0.5.1
+jupyterlite-core==0.8.4
 jupyter_server>=2.15
 jupyterlab_server>=2.27
 
@@ -10,9 +10,9 @@ jupyterlab_server>=2.27
 # Kernels (Optional)
 # ======================
 
-jupyterlite-pyodide-kernel==0.5.2       # Python kernel
+jupyterlite-pyodide-kernel==0.8.6       # Python kernel
 jupyterlite-javascript-kernel==0.3.0    # JavaScript kernel
-jupyterlite-p5-kernel==0.1.0            # P5.js (Processing) kernel
+jupyterlite-p5-kernel==0.3.0            # P5.js (Processing) kernel
 
 # ==========================
 # File Renderers (Optional)
